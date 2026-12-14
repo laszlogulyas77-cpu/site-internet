@@ -64,6 +64,7 @@ jobs:
           printf '{"sha":"%s","deployed_at":"%s"}\n' "$GITHUB_SHA" "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" > data/deploy-version.json
           python3 scripts/build-seo-news.py
           python3 scripts/prepare-production.py
+          python3 scripts/build-project-pages.py
           python3 scripts/augment-sitemap-articles.py
           python3 scripts/build-seo-news.py --verify
           rm -f data/linkedin-pending.json data/seo-approved-activities.json GUIDE-SEO-LINKEDIN.md
