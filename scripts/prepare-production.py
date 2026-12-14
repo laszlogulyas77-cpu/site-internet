@@ -48,6 +48,14 @@ pages = {
         'priority': '0.9',
         'changefreq': 'monthly',
     },
+    'electricite-bureaux-paris-ile-de-france.html': {
+        'path': '/electricite-bureaux-paris-ile-de-france.html',
+        'label': 'Électricité bureaux Paris Île-de-France',
+        'title': 'Électricité bureaux Paris & Île-de-France | SERILEC',
+        'description': 'SERILEC réalise les installations électriques CFO, CFA, SSI et VDI pour bureaux à Paris et en Île-de-France : sièges sociaux, plateaux tertiaires, restructurations et aménagements haut de gamme.',
+        'priority': '0.9',
+        'changefreq': 'monthly',
+    },
     'maintenance-electrique-tertiaire-paris-ile-de-france.html': {
         'path': '/maintenance-electrique-tertiaire-paris-ile-de-france.html',
         'label': 'Maintenance électrique tertiaire Paris Île-de-France',
@@ -336,14 +344,16 @@ for filename, cfg in pages.items():
             },
         })
 
-    if filename in {'electricite-hotellerie-paris.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html'}:
+    if filename in {'electricite-hotellerie-paris.html', 'electricite-bureaux-paris-ile-de-france.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html'}:
         service_name = {
             'electricite-hotellerie-paris.html': 'Électricité hôtelière à Paris',
+            'electricite-bureaux-paris-ile-de-france.html': 'Électricité des bureaux à Paris et en Île-de-France',
             'cfo-cfa-paris-ile-de-france.html': 'Installations électriques CFO CFA à Paris et en Île-de-France',
             'maintenance-electrique-tertiaire-paris-ile-de-france.html': 'Maintenance électrique tertiaire à Paris et en Île-de-France',
         }[filename]
         service_type = {
             'electricite-hotellerie-paris.html': 'Électricité hôtelière',
+            'electricite-bureaux-paris-ile-de-france.html': 'Installations électriques pour bureaux et immeubles tertiaires',
             'cfo-cfa-paris-ile-de-france.html': 'Courants forts CFO et courants faibles CFA',
             'maintenance-electrique-tertiaire-paris-ile-de-france.html': 'Maintenance électrique tertiaire',
         }[filename]
@@ -359,7 +369,7 @@ for filename, cfg in pages.items():
             'areaServed': service_area,
             'hasOfferCatalog': {
                 '@type': 'OfferCatalog',
-                'name': 'Prestations électriques pour hôtels',
+                'name': 'Prestations électriques SERILEC',
                 'itemListElement': [
                     {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'Courants forts CFO'}},
                     {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'Courants faibles CFA'}},
