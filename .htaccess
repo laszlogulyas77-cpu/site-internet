@@ -28,7 +28,7 @@ RewriteRule ^clients/?$ /partenaires.html [R=301,L]
 RewriteRule ^partenaires/?$ /partenaires.html [R=301,L]
 RewriteRule ^nos-partenaires/?$ /partenaires.html [R=301,L]
 RewriteRule ^actualites/?$ /actualites.html [R=301,L]
-RewriteRule ^contact/?$ /#contact [R=301,L]
+RewriteRule ^contact/?$ /#contact [R=301,L,NE]
 RewriteRule ^mentions-legales/?$ /mentions-legales.html [R=301,L]
 RewriteRule ^politique-de-protection-des-donnees/?$ /mentions-legales.html [R=301,L]
 
