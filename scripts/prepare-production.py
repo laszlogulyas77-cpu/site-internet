@@ -19,7 +19,7 @@ pages = {
         'path': '/',
         'label': 'Accueil',
         'title': 'Entreprise d’électricité tertiaire à Paris & Île-de-France | SERILEC',
-        'description': 'SERILEC, entreprise familiale créée en 1980, réalise les installations électriques CFO, CFA, SSI, GTB, photovoltaïque, IRVE et maintenance pour hôtels, bureaux et bâtiments tertiaires à Paris, en Île-de-France et en France.',
+        'description': 'Entreprise d’électricité tertiaire à Paris et en Île-de-France depuis 1980 : CFO, CFA, SSI, GTB et maintenance pour hôtels, bureaux, boutiques et restaurants.',
         'priority': '1.0',
         'changefreq': 'weekly',
     },
