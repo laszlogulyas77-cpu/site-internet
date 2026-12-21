@@ -64,6 +64,14 @@ pages = {
         'priority': '0.9',
         'changefreq': 'monthly',
     },
+    'ssi-securite-incendie-paris-ile-de-france.html': {
+        'path': '/ssi-securite-incendie-paris-ile-de-france.html',
+        'label': 'Sécurité incendie SSI Paris Île-de-France',
+        'title': 'Installation SSI à Paris & Île-de-France | SERILEC',
+        'description': 'SERILEC installe et rénove les systèmes de sécurité incendie (SSI) pour hôtels, bureaux et bâtiments tertiaires à Paris et en Île-de-France : études, travaux et essais.',
+        'priority': '0.9',
+        'changefreq': 'monthly',
+    },
     'projets.html': {
         'path': '/projets.html',
         'label': 'Projets réalisés',
@@ -344,14 +352,16 @@ for filename, cfg in pages.items():
             },
         })
 
-    if filename in {'electricite-hotellerie-paris.html', 'electricite-bureaux-paris-ile-de-france.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html'}:
+    if filename in {'electricite-hotellerie-paris.html', 'electricite-bureaux-paris-ile-de-france.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html', 'ssi-securite-incendie-paris-ile-de-france.html'}:
         service_name = {
+            'ssi-securite-incendie-paris-ile-de-france.html': 'Installation et rénovation de systèmes de sécurité incendie à Paris et en Île-de-France',
             'electricite-hotellerie-paris.html': 'Électricité hôtelière à Paris',
             'electricite-bureaux-paris-ile-de-france.html': 'Électricité des bureaux à Paris et en Île-de-France',
             'cfo-cfa-paris-ile-de-france.html': 'Installations électriques CFO CFA à Paris et en Île-de-France',
             'maintenance-electrique-tertiaire-paris-ile-de-france.html': 'Maintenance électrique tertiaire à Paris et en Île-de-France',
         }[filename]
         service_type = {
+            'ssi-securite-incendie-paris-ile-de-france.html': 'Systèmes de sécurité incendie SSI',
             'electricite-hotellerie-paris.html': 'Électricité hôtelière',
             'electricite-bureaux-paris-ile-de-france.html': 'Installations électriques pour bureaux et immeubles tertiaires',
             'cfo-cfa-paris-ile-de-france.html': 'Courants forts CFO et courants faibles CFA',
