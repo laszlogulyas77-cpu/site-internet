@@ -151,7 +151,9 @@ def article_html(item: dict, path: str) -> str:
         schema['image'] = image_url
     json_ld = json.dumps(schema, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     paragraphs = [f'<p>{h(part)}</p>' for part in re.split(r'\n\s*\n', clean(item['content'])) if part.strip()]
-    image_html = f'<img src="/{h(image)}" alt="{h(item.get("alt") or title)}" loading="eager" style="width:100%;max-height:480px;object-fit:cover;border-radius:16px;margin-bottom:24px">' if image else ''
+    contain = item.get('image_fit') == 'contain'
+    image_style = 'display:block;width:100%;max-width:640px;max-height:720px;object-fit:contain;margin:0 auto 24px' if contain else 'width:100%;max-height:480px;object-fit:cover;margin-bottom:24px'
+    image_html = f'<img src="/{h(image)}" alt="{h(item.get("alt") or title)}" loading="eager" style="{image_style};border-radius:16px">' if image else ''
     og_image = f'<meta property="og:image" content="{h(image_url)}">' if image else ''
     og_image += f'<meta property="article:published_time" content="{date_str}">'
     extra_link = '/competences.html'
@@ -167,7 +169,8 @@ def article_html(item: dict, path: str) -> str:
 def card_html(item: dict) -> str:
     path = clean(item['page'])
     image = local_image(item)
-    image_html = f'<img src="/{h(image)}" alt="{h(item.get("alt") or item["title"])}" loading="lazy">' if image else ''
+    image_style = ' style="object-fit:contain;background:#f4f6f8;"' if item.get('image_fit') == 'contain' else ''
+    image_html = f'<img src="/{h(image)}" alt="{h(item.get("alt") or item["title"])}" loading="lazy"{image_style}>' if image else ''
     when = item['_when']
     return (f'<article class="card news-card reveal is-visible">{image_html}'
             f'<div class="news-card-content"><span class="news-meta">{h(item.get("category"))} • '
