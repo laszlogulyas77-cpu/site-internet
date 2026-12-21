@@ -84,14 +84,19 @@
     return [...new Set(services)];
   };
 
+  // Les fiches ont été validées et générées côté serveur : conserver uniquement leurs liens réels.
+  const projectLinks = new Map(Array.from(document.querySelectorAll('.project-card h3 a[href^="realisations/"]'), link => [link.textContent.trim(), link.getAttribute('href')]));
   const renderProject = project => {
+    const title = String(project.title || '').trim();
+    const href = projectLinks.get(title);
+    const titleHtml = href ? `<a href="${escapeHtml(href)}" style="color:inherit;text-decoration:none">${escapeHtml(title)}</a>` : escapeHtml(title);
     const metadata = [
       project.client ? `<span><strong>MOA</strong> ${escapeHtml(project.client)}</span>` : '',
       project.year ? `<span><strong>Année</strong> ${escapeHtml(project.year)}</span>` : ''
     ].filter(Boolean).join('');
     const image = withAssetVersion(project.image || 'assets/uploads/references/photo-a-ajouter.svg');
     const services = inferProjectServices(project).join(' ');
-    return `<article class="project-card reveal is-visible" data-category="${escapeHtml(project.category)}" data-premium="${project.premium === true ? 'true' : 'false'}" data-services="${escapeHtml(services)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(project.alt || project.title)}"><div class="project-overlay"><span class="project-tag">${escapeHtml(project.category_label || '')}</span><h3>${escapeHtml(project.title)}</h3><p>${project.location ? `${escapeHtml(project.location)} — ` : ''}${escapeHtml(project.description || '')}</p>${metadata ? `<div class="project-meta">${metadata}</div>` : ''}</div></article>`;
+    return `<article class="project-card reveal is-visible" data-category="${escapeHtml(project.category)}" data-premium="${project.premium === true ? 'true' : 'false'}" data-services="${escapeHtml(services)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(project.alt || project.title)}"><div class="project-overlay"><span class="project-tag">${escapeHtml(project.category_label || '')}</span><h3>${titleHtml}</h3><p>${project.location ? `${escapeHtml(project.location)} — ` : ''}${escapeHtml(project.description || '')}</p>${metadata ? `<div class="project-meta">${metadata}</div>` : ''}</div></article>`;
   };
 
   const renderCertification = item => {

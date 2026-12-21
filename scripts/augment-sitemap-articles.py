@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-from datetime import date
 from pathlib import Path
 
 ROOT = Path('.')
@@ -27,11 +26,11 @@ for article in sorted(ARTICLES.glob('*.html')):
     published = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
     if not published:
         published = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
-    lastmod = published.group(1) if published else date.today().isoformat()
+    lastmod_tag = f'    <lastmod>{published.group(1)}</lastmod>\n' if published else ''
     entries.append(
         '  <url>\n'
         f'    <loc>{loc}</loc>\n'
-        f'    <lastmod>{lastmod}</lastmod>\n'
+        + lastmod_tag +
         '    <changefreq>monthly</changefreq>\n'
         '    <priority>0.7</priority>\n'
         '  </url>'

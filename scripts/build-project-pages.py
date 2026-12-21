@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -182,7 +181,6 @@ def append_sitemap(projects: list[tuple[dict, str]]) -> None:
         return
     xml = SITEMAP.read_text(encoding="utf-8")
     entries = []
-    today = date.today().isoformat()
     for _, slug in projects:
         loc = f"{BASE}/realisations/{slug}.html"
         if f"<loc>{loc}</loc>" in xml:
@@ -190,7 +188,6 @@ def append_sitemap(projects: list[tuple[dict, str]]) -> None:
         entries.append(
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
             "    <changefreq>yearly</changefreq>\n"
             "    <priority>0.7</priority>\n"
             "  </url>"
