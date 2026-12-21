@@ -184,10 +184,11 @@
     "date": "2026-10-03",
     "excerpt": "Réutiliser un actif existant peut redonner de la valeur à un bâtiment, répondre à de nouveaux usages et limiter le recours à une reconstruction complète.",
     "content": "Le changement de destination transforme progressivement le paysage immobilier. Un immeuble de bureaux peut être repensé pour accueillir un hôtel, une résidence, des logements ou une nouvelle activité. Réutiliser l’existant permet de redonner de la valeur à un actif sous-exploité, de répondre à de nouveaux besoins et de gagner en sobriété par rapport à une reconstruction. Cette transformation nécessite toutefois de repenser le bâtiment pour son nouvel usage, avec de nouvelles contraintes techniques, réglementaires et fonctionnelles.",
-    "image": "assets/uploads/miromesnil-3.jpg",
-    "alt": "Exemple SERILEC de transformation d’un bâtiment existant vers un nouvel usage",
+    "image": "assets/uploads/linkedin/7512077768449347584-hd.jpg",
+    "alt": "Visuel original SERILEC illustrant la transformation de bureaux en hôtel",
     "link": "https://fr.linkedin.com/posts/groupe-serilec_le-changement-de-destination-des-actifs-cest-activity-7512077768449347584-qWI2",
-    "published": true
+    "published": true,
+    "image_fit": "contain"
   },
   {
     "title": "SERILEC soutient Octobre Rose",
@@ -301,12 +302,13 @@
     "date": "2026-08-26",
     "excerpt": "SERILEC accompagne la réhabilitation et l’extension d’un immeuble tertiaire au 189-191 rue de Vaugirard, avec une reprise complète des installations électriques.",
     "content": "Au 189-191 rue de Vaugirard, dans le 15e arrondissement de Paris, SERILEC intervient sur la réhabilitation et l’extension d’un immeuble tertiaire destiné à accueillir un nouveau siège social. L’intervention porte sur la reprise complète des courants forts et faibles, l’appareillage haut de gamme, le câblage, le SSI, la VDI et le réseau informatique.",
-    "image": "assets/uploads/vaugirard.jpg",
-    "alt": "Réhabilitation électrique du nouveau siège social au 189-191 rue de Vaugirard à Paris",
+    "image": "assets/uploads/linkedin/7498307012951261184-hd.jpg",
+    "alt": "Visuel original SERILEC : façade du nouveau siège social rue de Vaugirard, Paris 15e, en travaux",
     "link": "https://www.linkedin.com/posts/groupe-serilec_nouveau-si%C3%A8ge-social-une-installation-repens%C3%A9e-activity-7498307012951261184-LRM3?utm_source=share&utm_medium=member_ios&rcm=ACoAACFGXUQBbqOum-74LR1nHJZ2qyXZpV4jUz4",
     "project_link": "projets.html?projet=189-191-rue-de-vaugirard",
     "project_title": "Voir le projet 189-191 rue de Vaugirard",
-    "published": true
+    "published": true,
+    "image_fit": "contain"
   },
   {
     "title": "Photovoltaïque : des panneaux sur le toit, toute une installation derrière",
