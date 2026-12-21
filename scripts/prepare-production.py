@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -181,7 +180,7 @@ organization = {
         'Électricité retail et commerces',
         'Électricité des restaurants',
     ],
-    'sameAs': [linkedin_url],
+    'sameAs': [linkedin_url, 'https://annuaire-entreprises.data.gouv.fr/entreprise/318584554'],
 }
 
 def normalize_service(value: str) -> str:
@@ -468,6 +467,11 @@ for filename, cfg in pages.items():
         html = html.replace('<link rel="stylesheet" href="assets/css/hero-cache-fix.css?v=20260824-hero-cache-fix-v1">', '')
 
     html = html.replace('</head>', seo + '</head>', 1)
+    # Coordonnées visibles dans le HTML initial, même sans JavaScript.
+    for attr, key in [('phone', 'phone'), ('address', 'address'), ('location', 'location_label'), ('footer-description', 'footer_description')]:
+        value = escape(str(site.get(key) or ''))
+        if value:
+            html = re.sub(r'(<(?:span|strong|p)\b[^>]*\bdata-cms-' + attr + r'\b[^>]*>)\s*(</(?:span|strong|p)>)', lambda m: m.group(1) + value + m.group(2), html)
     path.write_text(html, encoding='utf-8')
 
 prerender_projects()
@@ -479,7 +483,6 @@ if error_page.exists():
         html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>', 1)
     error_page.write_text(html, encoding='utf-8')
 
-today = date.today().isoformat()
 entries = []
 for filename, cfg in pages.items():
     if cfg.get('index', True) is False:
@@ -488,7 +491,6 @@ for filename, cfg in pages.items():
     entries.append(
         '  <url>\n'
         f'    <loc>{loc}</loc>\n'
-        f'    <lastmod>{today}</lastmod>\n'
         f'    <changefreq>{cfg["changefreq"]}</changefreq>\n'
         f'    <priority>{cfg["priority"]}</priority>\n'
         '  </url>'
