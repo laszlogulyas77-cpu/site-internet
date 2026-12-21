@@ -67,6 +67,8 @@ def expertise_links(project: dict) -> list[tuple[str, str]]:
     services = {normalized(item) for item in (project.get("services") or [])}
     if "cfo" in services or "cfa" in services:
         links.append(("../cfo-cfa-paris-ile-de-france.html", "CFO / CFA Paris & Île-de-France"))
+    if "ssi" in services:
+        links.append(("../ssi-securite-incendie-paris-ile-de-france.html", "Installation et rénovation SSI"))
     links.append(("../maintenance-electrique-tertiaire-paris-ile-de-france.html", "Maintenance électrique tertiaire"))
     seen = set()
     deduped = []
