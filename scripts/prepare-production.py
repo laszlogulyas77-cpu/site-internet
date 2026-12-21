@@ -72,6 +72,30 @@ pages = {
         'priority': '0.9',
         'changefreq': 'monthly',
     },
+    'electricite-retail-paris-ile-de-france.html': {
+        'path': '/electricite-retail-paris-ile-de-france.html',
+        'label': "Électricité retail et commerces",
+        'title': "Électricité retail, boutiques et flagships à Paris | SERILEC",
+        'description': "SERILEC réalise les installations électriques CFO, CFA et SSI des boutiques, flagships et commerces à Paris et en Île-de-France : éclairage, distribution, sûreté et rénovation.",
+        'priority': '0.9',
+        'changefreq': 'monthly',
+    },
+    'electricite-restaurants-paris-ile-de-france.html': {
+        'path': '/electricite-restaurants-paris-ile-de-france.html',
+        'label': "Électricité restaurants",
+        'title': "Électricité restaurants à Paris | CFO, CFA, SSI | SERILEC",
+        'description': "SERILEC réalise l’électricité des restaurants à Paris et en Île-de-France : courants forts, faibles, SSI, éclairage, distribution des cuisines et sûreté.",
+        'priority': '0.9',
+        'changefreq': 'monthly',
+    },
+    'gtb-gtc-paris-ile-de-france.html': {
+        'path': '/gtb-gtc-paris-ile-de-france.html',
+        'label': "GTB et GTC",
+        'title': "GTB GTC à Paris & Île-de-France | SERILEC",
+        'description': "SERILEC intègre la gestion technique du bâtiment (GTB/GTC) dans les installations tertiaires : pilotage, supervision, coordination et mise en service à Paris et en Île-de-France.",
+        'priority': '0.9',
+        'changefreq': 'monthly',
+    },
     'projets.html': {
         'path': '/projets.html',
         'label': 'Projets réalisés',
@@ -154,6 +178,8 @@ organization = {
         'Maintenance électrique',
         'Électricité tertiaire',
         'Électricité hôtelière',
+        'Électricité retail et commerces',
+        'Électricité des restaurants',
     ],
     'sameAs': [linkedin_url],
 }
@@ -352,8 +378,11 @@ for filename, cfg in pages.items():
             },
         })
 
-    if filename in {'electricite-hotellerie-paris.html', 'electricite-bureaux-paris-ile-de-france.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html', 'ssi-securite-incendie-paris-ile-de-france.html'}:
+    if filename in {'electricite-hotellerie-paris.html', 'electricite-bureaux-paris-ile-de-france.html', 'cfo-cfa-paris-ile-de-france.html', 'maintenance-electrique-tertiaire-paris-ile-de-france.html', 'ssi-securite-incendie-paris-ile-de-france.html', 'electricite-retail-paris-ile-de-france.html', 'electricite-restaurants-paris-ile-de-france.html', 'gtb-gtc-paris-ile-de-france.html'}:
         service_name = {
+            'electricite-retail-paris-ile-de-france.html': "Installations électriques retail et commerces à Paris et en Île-de-France",
+            'electricite-restaurants-paris-ile-de-france.html': "Installations électriques pour restaurants à Paris et en Île-de-France",
+            'gtb-gtc-paris-ile-de-france.html': "Gestion technique du bâtiment GTB et GTC à Paris et en Île-de-France",
             'ssi-securite-incendie-paris-ile-de-france.html': 'Installation et rénovation de systèmes de sécurité incendie à Paris et en Île-de-France',
             'electricite-hotellerie-paris.html': 'Électricité hôtelière à Paris',
             'electricite-bureaux-paris-ile-de-france.html': 'Électricité des bureaux à Paris et en Île-de-France',
@@ -361,6 +390,9 @@ for filename, cfg in pages.items():
             'maintenance-electrique-tertiaire-paris-ile-de-france.html': 'Maintenance électrique tertiaire à Paris et en Île-de-France',
         }[filename]
         service_type = {
+            'electricite-retail-paris-ile-de-france.html': "Installations électriques retail et commerces",
+            'electricite-restaurants-paris-ile-de-france.html': "Installations électriques pour restaurants",
+            'gtb-gtc-paris-ile-de-france.html': "Gestion technique du bâtiment GTB et GTC",
             'ssi-securite-incendie-paris-ile-de-france.html': 'Systèmes de sécurité incendie SSI',
             'electricite-hotellerie-paris.html': 'Électricité hôtelière',
             'electricite-bureaux-paris-ile-de-france.html': 'Installations électriques pour bureaux et immeubles tertiaires',

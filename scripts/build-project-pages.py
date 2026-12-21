@@ -64,9 +64,15 @@ def expertise_links(project: dict) -> list[tuple[str, str]]:
         links.append(("../electricite-hotellerie-paris.html", "Électricité hôtelière à Paris"))
     if category == "office":
         links.append(("../electricite-bureaux-paris-ile-de-france.html", "Électricité bureaux Paris / IDF"))
+    if category == "retail":
+        links.append(("../electricite-retail-paris-ile-de-france.html", "Électricité retail et commerces"))
+    if category == "restaurant":
+        links.append(("../electricite-restaurants-paris-ile-de-france.html", "Électricité restaurants"))
     services = {normalized(item) for item in (project.get("services") or [])}
     if "cfo" in services or "cfa" in services:
         links.append(("../cfo-cfa-paris-ile-de-france.html", "CFO / CFA Paris & Île-de-France"))
+    if "gtb" in services or "gtc" in services:
+        links.append(("../gtb-gtc-paris-ile-de-france.html", "Gestion technique du bâtiment GTB/GTC"))
     if "ssi" in services:
         links.append(("../ssi-securite-incendie-paris-ile-de-france.html", "Installation et rénovation SSI"))
     links.append(("../maintenance-electrique-tertiaire-paris-ile-de-france.html", "Maintenance électrique tertiaire"))
